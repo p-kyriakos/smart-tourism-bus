@@ -1,0 +1,29 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: smart-tourism-bus-deployment
+  labels:
+    app: smart-tourism-bus
+spec:
+  replicas: 3
+  selector:
+    matchLabels:
+      app: smart-tourism-bus
+  template:
+    metadata:
+      labels:
+        app: smart-tourism-bus
+    spec:
+      containers:
+        - name: smart-tourism-bus
+          image: smart-tourism-bus:v1
+          imagePullPolicy: Never
+          ports:
+            - containerPort: 80
+          resources:
+            requests:
+              cpu: "50m"
+              memory: "64Mi"
+            limits:
+              cpu: "200m"
+              memory: "128Mi"
